@@ -9,13 +9,13 @@
 - Status Code: 200 OK
 Content-Type: application/json; charset=utf-8
 - Users Returned: 10
-- URL Structure: Collection resource because `/users` returns a list of users.
+- URL Structure: Collection resource.
 
 ### Task 1.2
 
 - Status Code: 404 Not Found
 - Response Body: {}
-- The API handles a missing resource by returning HTTP 404 (Not Found) along with an empty JSON object, indicating that the requested resource does not exist.
+- The API handles a missing resource by returning HTTP 404.
 
 ### Task 1.3
 
@@ -48,7 +48,7 @@ Content-Type: application/json; charset=utf-8
 - The `Location` header does not appear in the response. In a real-world API, the `Location` header should usually contain the URL of the newly created resource.
 
 **Comment:**  
-Sending the same POST request a second time would normally attempt to create another resource with the same data. JSONPlaceholder may return another successful `201 Created` response because it only simulates resource creation. In a well-designed API, if duplicate data is not allowed, it should return `409 Conflict`.
+Sending the same POST request a second time would normally attempt to create another resource with the same data.
 
 ### Task 2.2 — PUT and PATCH
 
@@ -61,10 +61,6 @@ Sending the same POST request a second time would normally attempt to create ano
 - The PATCH request only sends the `title` field because PATCH updates only the fields that need to be changed. The other fields remain unchanged.
 
 - Although the PATCH request contains only one field, JSONPlaceholder may return the complete updated resource in the response.
-
-- I would choose PUT when replacing the complete details of an intern or score record. For example, PUT could be used when replacing an intern's name, role, email, and other information together.
-
-- I would choose PATCH when updating only one or a few fields. For example, PATCH could be used to change only an intern's role or score without sending the entire record.
 
 ### Task 2.3 — DELETE: Remove a resource
 
@@ -203,6 +199,3 @@ Example URLs:
 GET /projects
 GET /projects/5
 POST /projects
-GET /interns/42/projects
-POST /projects/5/interns/42
-DELETE /projects/5/interns/42
