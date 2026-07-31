@@ -1,76 +1,70 @@
-import { useState } from 'react';
+import { useState } from 'react'
+import type { FormEvent } from 'react'
+import type { Intern } from '../contexts/intern-context'
+import { validateInternForm } from '../utils/intern-validation'
 
-interface InternFormState {
-  name: string;
-  score: number;
-  isPresent: boolean;
-  role: string;
-}
+type AddInternFunction = (intern: Intern) => void
 
-interface UseInternFormReturn {
-  form: InternFormState;
-  error: string;
-  handleChange: (
-    event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
-  ) => void;
-  handleReset: () => void;
-  isValid: () => boolean;
-}
+function useInternForm(
+  addIntern: AddInternFunction,
+  generateId: () => number = Date.now
+) {
+  const [name, setName] = useState('')
+  const [role, setRole] = useState('')
+  const [score, setScore] = useState(0)
+  const [isPresent, setIsPresent] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
-const initialForm: InternFormState = {
-  name: '',
-  score: 0,
-  isPresent: true,
-  role: 'Frontend',
-};
-
-function useInternForm(): UseInternFormReturn {
-  const [form, setForm] = useState<InternFormState>(initialForm);
-  const [error, setError] = useState<string>('');
-
-  function handleChange(
-    event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
-  ): void {
-    const { name, value, type } = event.target;
-
-    setForm((previousForm) => ({
-      ...previousForm,
-      [name]:
-        type === 'checkbox'
-          ? (event.target as HTMLInputElement).checked
-          : name === 'score'
-            ? Number(value)
-            : value,
-    }));
+  const resetForm = () => {
+    setName('')
+    setRole('')
+    setScore(0)
+    setIsPresent(true)
   }
 
-  function handleReset(): void {
-    setForm(initialForm);
-    setError('');
-  }
+  const submit = (event?: FormEvent) => {
+    event?.preventDefault()
 
-  function isValid(): boolean {
-    if (form.name.trim() === '') {
-      setError('Name is required');
-      return false;
+    const validationError = validateInternForm(name, score)
+
+    if (validationError !== null) {
+      setError(validationError)
+      return
     }
 
-    if (form.score < 0 || form.score > 100) {
-      setError('Score must be between 0 and 100');
-      return false;
+    const newIntern: Intern = {
+      id: generateId(),
+      name: name.trim(),
+      role: role.trim(),
+      score,
+      isPresent,
     }
 
-    setError('');
-    return true;
+    addIntern(newIntern)
+
+    setError(null)
+    resetForm()
   }
 
   return {
-    form,
+    name,
+    role,
+    score,
+    isPresent,
     error,
-    handleChange,
-    handleReset,
-    isValid,
-  };
+    setName,
+    setRole,
+    setScore,
+    setIsPresent,
+    submit,
+    resetForm,
+  }
 }
 
-export default useInternForm;
+export default useInternForm
+
+// Testability audit — useInternForm.ts
+// Q1 Predictable output?   PARTLY — validation is predictable, but the hook also depends on changing React state
+// Q2 No external deps?     YES — it does not require a server, database, or browser API
+// Q3 Dependencies injectable? PARTLY — initial values or callbacks may be passed in, but internal React state cannot be tested as a plain function
+// Verdict: MODERATELY TESTABLE

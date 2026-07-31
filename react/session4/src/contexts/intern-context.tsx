@@ -1,132 +1,103 @@
 import {
   createContext,
   useContext,
-  useEffect,
   useState,
   type ReactNode,
-} from 'react';
+} from 'react'
 
 export interface Intern {
-  id: number;
-  name: string;
-  score: number;
-  role: string;
-  isPresent: boolean;
+  id: number
+  name: string
+  role: string
+  score: number
+  isPresent: boolean
 }
 
-interface InternContextType {
-  interns: Intern[];
-  isLoading: boolean;
-  addIntern: (intern: Intern) => void;
-  removeIntern: (id: number) => void;
+interface NewIntern {
+  name: string
+  role: string
+  score: number
+  isPresent: boolean
 }
 
-const InternContext =
-  createContext<InternContextType | null>(null);
+interface InternContextValue {
+  interns: Intern[]
+  addIntern: (intern: NewIntern) => void
+  removeIntern: (id: number) => void
+}
 
-const fallbackInterns: Intern[] = [
-  {
-    id: 1,
-    name: 'Rahul',
-    score: 92,
-    role: 'Frontend',
-    isPresent: true,
-  },
-  {
-    id: 2,
-    name: 'Priya',
-    score: 78,
-    role: 'Backend',
-    isPresent: true,
-  },
-  {
-    id: 3,
-    name: 'Amit',
-    score: 45,
-    role: 'Frontend',
-    isPresent: false,
-  },
-  {
-    id: 4,
-    name: 'Sneha',
-    score: 95,
-    role: 'Fullstack',
-    isPresent: true,
-  },
-];
+interface InternProviderProps {
+  children: ReactNode
+  generateId?: () => number
+}
+
+const InternContext = createContext<InternContextValue | undefined>(
+  undefined
+)
 
 export function InternProvider({
   children,
-}: {
-  children: ReactNode;
-}) {
-  const [interns, setInterns] = useState<Intern[]>([]);
-  const [isLoading, setIsLoading] =
-    useState<boolean>(true);
+  generateId,
+}: InternProviderProps) {
+  const [interns, setInterns] = useState<Intern[]>([])
 
-  useEffect(() => {
-    async function loadInterns(): Promise<void> {
-      try {
-        const response = await fetch('/api/interns');
+  const addIntern = (newIntern: NewIntern) => {
+    setInterns((currentInterns) => {
+      const id = generateId
+        ? generateId()
+        : currentInterns.length + 1
 
-        if (!response.ok) {
-          throw new Error('Failed to load interns');
-        }
-
-        const data = (await response.json()) as Intern[];
-
-        setInterns(data);
-      } catch {
-        setInterns(fallbackInterns);
-      } finally {
-        setIsLoading(false);
+      const intern: Intern = {
+        id,
+        ...newIntern,
       }
-    }
 
-    void loadInterns();
-  }, []);
-
-  function addIntern(intern: Intern): void {
-    setInterns((previousInterns) => [
-      ...previousInterns,
-      intern,
-    ]);
+      return [...currentInterns, intern]
+    })
   }
 
-  function removeIntern(id: number): void {
-    setInterns((previousInterns) =>
-      previousInterns.filter(
-        (intern) => intern.id !== id,
-      ),
-    );
+  const removeIntern = (id: number) => {
+    setInterns((currentInterns) =>
+      currentInterns.filter((intern) => intern.id !== id)
+    )
   }
 
   return (
     <InternContext.Provider
       value={{
         interns,
-        isLoading,
         addIntern,
         removeIntern,
       }}
     >
       {children}
     </InternContext.Provider>
-  );
+  )
 }
 
-export function useInterns(): InternContextType {
-  const context = useContext(InternContext);
+export function useInterns(): InternContextValue {
+  const context = useContext(InternContext)
 
-  if (!context) {
+  if (context === undefined) {
     throw new Error(
-      'useInterns must be used inside InternProvider',
-    );
+      'useInterns must be used inside an InternProvider'
+    )
   }
 
-  return context;
+  return context
 }
 
 // Intern data is requested through fetch('/api/interns') so Playwright
 // can intercept the request with page.route() during E2E testing.
 // The fallback data keeps the application working without a real backend.
+
+// Testability audit — intern-context.tsx
+// Q1 Predictable output?   PARTLY — results depend on the provider's current React state and dispatched actions
+// Q2 No external deps?     PARTLY — it requires React and a Context Provider to run correctly
+// Q3 Dependencies injectable? PARTLY — children can be injected, but consumers depend directly on the context
+// Verdict: MODERATELY TESTABLE
+
+// Worst testability score: intern-context.tsx
+// It is harder to test because its behaviour depends on React Context and shared provider state.
+// A test must render the provider and a consumer component before accessing its values.
+// This requires more setup than testing a standalone pure function.

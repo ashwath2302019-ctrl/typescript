@@ -73,3 +73,9 @@ function useInternSearch(
 }
 
 export default useInternSearch;
+
+// Testability audit — useInternSearch.ts
+// Q1 Predictable output?   YES — the same interns and search term produce the same filtered list
+// Q2 No external deps?     YES — no network, database, timer, or browser API is required
+// Q3 Dependencies injectable? YES — interns and searchTerm are received as inputs
+// Verdict: HIGHLY TESTABLE
