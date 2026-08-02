@@ -5,7 +5,7 @@ import {
 
 import {
   DashboardPage,
-} from './DashboardPage';
+} from '../../DashboardPage';
 
 test.describe(
   'Journeys via Page Object',

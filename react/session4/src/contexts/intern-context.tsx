@@ -39,7 +39,36 @@ export function InternProvider({
   children,
   generateId,
 }: InternProviderProps) {
-  const [interns, setInterns] = useState<Intern[]>([])
+  const [interns, setInterns] = useState<Intern[]>([
+    {
+      id: 1,
+      name: 'Rahul',
+      role: 'Frontend',
+      score: 95,
+      isPresent: true,
+    },
+    {
+      id: 2,
+      name: 'Priya',
+      role: 'Backend',
+      score: 82,
+      isPresent: true,
+    },
+    {
+      id: 3,
+      name: 'Arun',
+      role: 'QA',
+      score: 90,
+      isPresent: true,
+    },
+    {
+      id: 4,
+      name: 'Kiran',
+      role: 'UI',
+      score: 45,
+      isPresent: false,
+    },
+  ])
 
   const addIntern = (newIntern: NewIntern) => {
     setInterns((currentInterns) => {
@@ -86,18 +115,3 @@ export function useInterns(): InternContextValue {
 
   return context
 }
-
-// Intern data is requested through fetch('/api/interns') so Playwright
-// can intercept the request with page.route() during E2E testing.
-// The fallback data keeps the application working without a real backend.
-
-// Testability audit — intern-context.tsx
-// Q1 Predictable output?   PARTLY — results depend on the provider's current React state and dispatched actions
-// Q2 No external deps?     PARTLY — it requires React and a Context Provider to run correctly
-// Q3 Dependencies injectable? PARTLY — children can be injected, but consumers depend directly on the context
-// Verdict: MODERATELY TESTABLE
-
-// Worst testability score: intern-context.tsx
-// It is harder to test because its behaviour depends on React Context and shared provider state.
-// A test must render the provider and a consumer component before accessing its values.
-// This requires more setup than testing a standalone pure function.

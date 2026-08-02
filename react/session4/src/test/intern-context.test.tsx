@@ -33,9 +33,11 @@ describe('InternProvider dependency injection', () => {
       })
     })
 
-    expect(result.current.interns).toHaveLength(1)
+    // Provider already contains 4 interns
+    expect(result.current.interns).toHaveLength(5)
 
-    expect(result.current.interns[0]).toEqual({
+    // Newly added intern is the last one
+    expect(result.current.interns[4]).toEqual({
       id: 999,
       name: 'Rahul',
       role: 'Frontend',

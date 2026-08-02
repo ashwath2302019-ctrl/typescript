@@ -1,6 +1,6 @@
-import { test, expect } from 'vitest'
+import { test, expect, beforeEach } from 'vitest'
 
-// Global mutable state — the bug
+// Global mutable state
 const cart: string[] = []
 
 function addItem(item: string) {
@@ -13,6 +13,11 @@ function removeItem(item: string) {
   if (index > -1) cart.splice(index, 1)
   return cart
 }
+
+// Reset shared state before each test
+beforeEach(() => {
+  cart.length = 0
+})
 
 test('cart starts empty', () => {
   expect(cart).toHaveLength(0)
@@ -30,5 +35,5 @@ test('can add two items', () => {
 })
 
 test('cart is empty again', () => {
-  expect(cart).toHaveLength(0)   // FAILS — previous tests left items behind
+  expect(cart).toHaveLength(0)
 })

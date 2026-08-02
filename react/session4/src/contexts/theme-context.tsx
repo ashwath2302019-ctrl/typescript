@@ -21,7 +21,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   function toggleTheme(): void {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   }
-
+  
   useEffect(() => {
     document.body.classList.remove('light', 'dark');
     document.body.classList.add(theme);
