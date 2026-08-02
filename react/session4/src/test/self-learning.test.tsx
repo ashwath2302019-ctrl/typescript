@@ -29,13 +29,13 @@ describe('Self-learning tests', () => {
 
     render(<LoadingExample />)
 
-    expect(screen.getByText('Loading...')).toBeInTheDocument()
+    expect(screen.getByText('Loading...')).not.toBeNull()
 
     act(() => {
       vi.runAllTimers()
     })
 
-    expect(screen.getByText('Loaded')).toBeInTheDocument()
+    expect(screen.getByText('Loaded')).not.toBeNull()
 
     // vi.useFakeTimers() replaces real timers so setTimeout and setInterval
     // can be controlled without waiting for real time to pass.
@@ -53,8 +53,8 @@ describe('Self-learning tests', () => {
 
     expect(rahulCard).not.toBeNull()
 
-    expect(within(rahulCard!).getByText('Score: 92')).toBeInTheDocument()
-    expect(within(rahulCard!).queryByText('Score: 85')).not.toBeInTheDocument()
+    expect(within(rahulCard!).getByText('Score: 92')).not.toBeNull()
+    expect(within(rahulCard!).queryByText('Score: 85')).toBeNull()
 
     // within limits queries to one selected element. It is useful when the
     // same text or element appears in several cards or rows.
@@ -65,19 +65,23 @@ describe('Self-learning tests', () => {
 
     render(<AddInternForm />)
 
-    const nameInput = screen.getByPlaceholderText('Name')
+    const nameInput = screen.getByLabelText('Name')
+    const roleInput = screen.getByLabelText('Role')
     const scoreInput = screen.getByRole('spinbutton')
 
-    expect(document.body).toHaveFocus()
+    expect(document.activeElement).toBe(document.body)
 
     await user.tab()
-    expect(nameInput).toHaveFocus()
+    expect(document.activeElement).toBe(nameInput)
 
     await user.tab()
-    expect(scoreInput).toHaveFocus()
+    expect(document.activeElement).toBe(roleInput)
 
-    // user.tab() simulates keyboard tab navigation and toHaveFocus()
-    // checks which form element is currently selected.
+    await user.tab()
+    expect(document.activeElement).toBe(scoreInput)
+
+    // user.tab() simulates keyboard tab navigation.
+    // document.activeElement identifies the currently focused element.
   })
 })
 
