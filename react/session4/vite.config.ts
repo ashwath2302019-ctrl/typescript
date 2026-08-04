@@ -8,6 +8,13 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
 
+    exclude: [
+      'tests/**',
+      '**/*.spec.ts',
+      '**/node_modules/**',
+      '**/dist/**',
+    ],
+
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],

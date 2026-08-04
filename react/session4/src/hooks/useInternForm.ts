@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Intern } from '../contexts/intern-context'
-import { validateInternForm } from '../utils/intern-validation'
+import type { InternFormState } from '../types/intern'
+import { validateInternForm } from '../services/intern-service'
 
 type AddInternFunction = (intern: Intern) => void
 
@@ -10,40 +11,53 @@ function useInternForm(
   generateId: () => number = Date.now
 ) {
   const [name, setName] = useState('')
-  const [role, setRole] = useState('')
+  const [role, setRole] = useState('Frontend')
   const [score, setScore] = useState(0)
   const [isPresent, setIsPresent] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   const resetForm = () => {
     setName('')
-    setRole('')
+    setRole('Frontend')
     setScore(0)
     setIsPresent(true)
+    setError(null)
   }
 
   const submit = (event?: FormEvent) => {
     event?.preventDefault()
 
-    const validationError = validateInternForm(name, score)
-
-    if (validationError !== null) {
-      setError(validationError)
-      return
-    }
-
-    const newIntern: Intern = {
-      id: generateId(),
-      name: name.trim(),
-      role: role.trim(),
+    const form: InternFormState = {
+      name,
+      role,
       score,
       isPresent,
     }
 
-    addIntern(newIntern)
+    const validationError = validateInternForm(form)
 
-    setError(null)
+    if (validationError) {
+      setError(validationError)
+      return
+    }
+
+    addIntern({
+      id: generateId(),
+      name: name.trim(),
+      role,
+      score,
+      isPresent,
+    })
+
     resetForm()
+  }
+
+  const updateName = (value: string) => {
+    setName(value)
+
+    if (value.trim() !== '') {
+      setError(null)
+    }
   }
 
   return {
@@ -52,10 +66,12 @@ function useInternForm(
     score,
     isPresent,
     error,
-    setName,
+
+    setName: updateName,
     setRole,
     setScore,
     setIsPresent,
+
     submit,
     resetForm,
   }

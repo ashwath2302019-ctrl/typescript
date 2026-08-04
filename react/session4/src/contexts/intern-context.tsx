@@ -55,12 +55,12 @@ export function InternProvider({
       isPresent: true,
     },
     {
-      id: 3,
-      name: 'Arun',
-      role: 'QA',
-      score: 90,
-      isPresent: true,
-    },
+  id: 3,
+  name: 'Amit',
+  role: 'QA',
+  score: 90,
+  isPresent: true,
+},
     {
       id: 4,
       name: 'Kiran',

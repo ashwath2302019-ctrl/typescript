@@ -15,15 +15,17 @@ function AddInternForm() {
     setScore,
     setIsPresent,
     submit,
+    resetForm,
   } = useInternForm(addIntern)
 
   return (
     <form onSubmit={submit}>
       <div>
-        <label htmlFor="intern-name">Name</label>
+       <label htmlFor="intern-name">Name</label>
 
         <input
           id="intern-name"
+          placeholder="Name"
           type="text"
           value={name}
           onChange={(event) => setName(event.target.value)}
@@ -33,12 +35,16 @@ function AddInternForm() {
       <div>
         <label htmlFor="intern-role">Role</label>
 
-        <input
+        <select
           id="intern-role"
-          type="text"
           value={role}
           onChange={(event) => setRole(event.target.value)}
-        />
+        >
+          <option value="Frontend">Frontend</option>
+          <option value="Backend">Backend</option>
+          <option value="QA">QA</option>
+          <option value="UI">UI</option>
+        </select>
       </div>
 
       <div>
@@ -46,9 +52,10 @@ function AddInternForm() {
 
         <input
           id="intern-score"
+          placeholder="Score"
           type="number"
-          min="0"
-          max="100"
+          min={0}
+          max={100}
           value={score}
           onChange={(event) =>
             setScore(Number(event.target.value))
@@ -71,12 +78,17 @@ function AddInternForm() {
         />
       </div>
 
-      {error !== null && (
-        <p role="alert">{error}</p>
-      )}
+      {error && <p role="alert">{error}</p>}
 
       <button type="submit">
-        Add intern
+        Add Intern
+      </button>
+
+      <button
+        type="button"
+        onClick={resetForm}
+      >
+        Reset
       </button>
     </form>
   )

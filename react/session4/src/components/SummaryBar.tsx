@@ -1,4 +1,5 @@
 import { useInterns } from '../contexts/intern-context'
+import { sortInternsByScore } from '../services/intern-service'
 
 interface SummaryBarProps {
   total: number
@@ -31,25 +32,38 @@ export function SummaryBar({
   )
 }
 
+
 export function SummaryBarContainer() {
   const { interns } = useInterns()
 
-  const total = interns.length
 
-  const presentCount = interns.filter(
+  // Business rule:
+  // Sort interns by score before using them in the UI.
+  // The service handles the sorting logic,
+  // keeping the component free from business rules.
+  const sortedInterns =
+    sortInternsByScore(interns, 'desc')
+
+
+  const total = sortedInterns.length
+
+
+  const presentCount = sortedInterns.filter(
     (intern) => intern.isPresent
   ).length
 
+
   const averageScore =
-    interns.length > 0
+    sortedInterns.length > 0
       ? Math.round(
-          interns.reduce(
+          sortedInterns.reduce(
             (totalScore, intern) =>
               totalScore + intern.score,
             0
-          ) / interns.length
+          ) / sortedInterns.length
         )
       : 0
+
 
   return (
     <SummaryBar
@@ -59,5 +73,6 @@ export function SummaryBarContainer() {
     />
   )
 }
+
 
 export default SummaryBarContainer

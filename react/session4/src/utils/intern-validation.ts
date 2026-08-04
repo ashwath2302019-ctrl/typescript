@@ -7,8 +7,8 @@ export function validateInternForm(
   }
 
   if (score < 0 || score > 100) {
-    return 'Score must be 0–100'
-  }
+  return 'Score must be 0–100'
+}
 
   return null
 }

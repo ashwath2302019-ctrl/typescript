@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import { act, render, screen, within } from './test-utils'
 import userEvent from '@testing-library/user-event'
-import InternCard from '../components/Interncard'
+import InternCard from '../components/InternCard'
 import AddInternForm from '../components/AddInternForm'
 
 afterEach(() => {
@@ -65,7 +65,9 @@ describe('Self-learning tests', () => {
 
     render(<AddInternForm />)
 
-    const nameInput = screen.getByLabelText('Name')
+    const nameInput = screen.getByRole('textbox', {
+  name: 'Name',
+})
     const roleInput = screen.getByLabelText('Role')
     const scoreInput = screen.getByRole('spinbutton')
 
