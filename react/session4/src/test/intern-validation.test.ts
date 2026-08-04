@@ -1,48 +1,55 @@
-import { describe, expect, test } from 'vitest'
+import { describe, test, expect } from 'vitest'
 import { validateInternForm } from '../utils/intern-validation'
 
 describe('validateInternForm', () => {
-  test('returns Name is required for an empty name', () => {
-    const result = validateInternForm('', 50)
 
-    expect(result).toBe('Name is required')
+  test('does not throw for valid data', () => {
+    expect(() =>
+      validateInternForm('Rahul', 80)
+    ).not.toThrow()
   })
 
-  test('returns Name is required for whitespace-only name', () => {
-    const result = validateInternForm('   ', 50)
 
-    expect(result).toBe('Name is required')
+  test('does not throw when score is exactly 100', () => {
+    expect(() =>
+      validateInternForm('Rahul', 100)
+    ).not.toThrow()
   })
 
-  test('returns a score error when score is greater than 100', () => {
-    const result = validateInternForm('Rahul', 101)
 
-    expect(result).toBe('Score must be 0–100')
+  test('does not throw when score is exactly 0', () => {
+    expect(() =>
+      validateInternForm('Rahul', 0)
+    ).not.toThrow()
   })
 
-  test('returns a score error when score is less than 0', () => {
-    const result = validateInternForm('Rahul', -1)
 
-    expect(result).toBe('Score must be 0–100')
+  test('throws name error when name is empty', () => {
+    expect(() =>
+      validateInternForm('', 80)
+    ).toThrow(
+      'validateInternForm: name is required'
+    )
   })
 
-  test('returns null for valid data', () => {
-    const result = validateInternForm('Rahul', 92)
 
-    expect(result).toBeNull()
+  test('throws score error when score is less than 0', () => {
+    expect(() =>
+      validateInternForm('Rahul', -1)
+    ).toThrow(
+      'validateInternForm: score must be 0-100'
+    )
   })
 
-  test('returns null when score is exactly 0', () => {
-    const result = validateInternForm('Rahul', 0)
 
-    expect(result).toBeNull()
+  test('throws score error when score is above 100', () => {
+    expect(() =>
+      validateInternForm('Rahul', 101)
+    ).toThrow(
+      'validateInternForm: score must be 0-100'
+    )
   })
 
-  test('returns null when score is exactly 100', () => {
-    const result = validateInternForm('Rahul', 100)
-
-    expect(result).toBeNull()
-  })
 })
 /*
 Arrange comparison:

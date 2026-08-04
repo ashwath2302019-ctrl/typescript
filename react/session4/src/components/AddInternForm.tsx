@@ -1,3 +1,4 @@
+
 import { useInterns } from '../contexts/intern-context'
 import useInternForm from '../hooks/useInternForm'
 
@@ -21,34 +22,61 @@ function AddInternForm() {
   return (
     <form onSubmit={submit}>
       <div>
-       <label htmlFor="intern-name">Name</label>
+        <label htmlFor="intern-name">
+          Name
+        </label>
 
         <input
           id="intern-name"
           placeholder="Name"
           type="text"
           value={name}
-          onChange={(event) => setName(event.target.value)}
+          onChange={(event) =>
+            setName(event.target.value)
+          }
         />
       </div>
 
+      {error && (
+        <p role="alert">
+          {error}
+        </p>
+      )}
+
       <div>
-        <label htmlFor="intern-role">Role</label>
+        <label htmlFor="intern-role">
+          Role
+        </label>
 
         <select
           id="intern-role"
           value={role}
-          onChange={(event) => setRole(event.target.value)}
+          onChange={(event) =>
+            setRole(event.target.value)
+          }
         >
-          <option value="Frontend">Frontend</option>
-          <option value="Backend">Backend</option>
-          <option value="QA">QA</option>
-          <option value="UI">UI</option>
+          <option value="Frontend">
+            Frontend
+          </option>
+
+          <option value="Backend">
+            Backend
+          </option>
+
+          <option value="QA">
+            QA
+          </option>
+
+          <option value="UI">
+            UI
+          </option>
         </select>
       </div>
 
       <div>
-        <label htmlFor="intern-score">Score</label>
+        <label htmlFor="intern-score">
+          Score
+        </label>
 
         <input
           id="intern-score"
@@ -77,8 +105,6 @@ function AddInternForm() {
           }
         />
       </div>
-
-      {error && <p role="alert">{error}</p>}
 
       <button type="submit">
         Add Intern

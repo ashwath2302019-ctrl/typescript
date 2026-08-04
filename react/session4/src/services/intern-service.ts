@@ -107,3 +107,19 @@ export function sortInternsByScore(
     }
   )
 }
+
+// Guard clause improvement:
+//
+// Before:
+// The function checked some validation rules after creating intermediate
+// values and processing form data.
+//
+// Risk:
+// If validation failed later, unnecessary work was already completed and
+// invalid data could move further into the application.
+//
+// After:
+// All validation checks happen at the beginning of the function.
+//
+// The first thing that runs on every call:
+// Required field and type validation guards.

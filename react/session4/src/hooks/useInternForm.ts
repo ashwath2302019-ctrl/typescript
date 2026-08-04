@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Intern } from '../contexts/intern-context'
@@ -78,9 +79,3 @@ function useInternForm(
 }
 
 export default useInternForm
-
-// Testability audit — useInternForm.ts
-// Q1 Predictable output?   PARTLY — validation is predictable, but the hook also depends on changing React state
-// Q2 No external deps?     YES — it does not require a server, database, or browser API
-// Q3 Dependencies injectable? PARTLY — initial values or callbacks may be passed in, but internal React state cannot be tested as a plain function
-// Verdict: MODERATELY TESTABLE
