@@ -322,3 +322,9 @@ describe('sortInternsByScore', () => {
   })
 
 })
+
+// The duplicated setup was checked across the test files.
+
+// Some InternFormState objects were repeated, but most tests required different values for the specific scenario being tested.
+
+// A test factory would only improve readability if the same object structure was repeated many times. Currently, keeping the setup close to each test makes the test intention clearer.

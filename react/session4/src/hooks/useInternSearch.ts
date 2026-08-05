@@ -1,3 +1,14 @@
+// Code smell audit — useInternSearch.ts
+//
+// Smell 1: Generic parameter name "filter" hides its intent.
+// Category: Poor Naming
+//
+// Smell 2: Business logic inside useMemo.
+// Category: Mixed Responsibilities
+//
+// Smell 3: Default dependency injection makes the hook slightly harder
+// to understand for new developers.
+// Category: Readability
 
 import { useMemo, useState } from 'react'
 import type { Intern } from '../contexts/intern-context'
@@ -61,3 +72,12 @@ export { useInternSearch }
 //
 // The assertion immediately detects incorrect filter
 // implementations during development and testing.
+// Refactoring priority:
+// Rename the injected filter parameter first because clearer naming
+// makes the hook easier to understand without tracing its implementation.
+
+// Old name: filter
+// New name: filterInternList
+//
+// The new name clearly explains that the function filters
+// a collection of interns rather than any generic value.

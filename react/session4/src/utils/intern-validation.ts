@@ -1,81 +1,53 @@
 import { assert } from './assert'
 
-// Silent failure audit — intern-validation.ts
+// Code smell audit — intern-validation.ts
 //
-// Pattern 1: Null return — validateInternForm previously returned null when
-// validation succeeded and a string when validation failed. This mixed success
-// and failure states instead of clearly failing.
+// Smell 1: Magic numbers — score limits use 0 and 100 directly.
+// Category: Magic Number
 //
-// Pattern 2: Validation messages previously did not include actual received
-// values. Debugging was harder because we only knew validation failed, not why.
+// Smell 2: Validation rules are tightly coupled with implementation.
+// Category: Maintainability
 //
-// Pattern 3: No exception handling issues found.
-// There are no swallowed catch blocks in this file.
+// Smell 3: Error messages are hardcoded.
+// Category: Duplication
 
 
-// Validates intern form data using fail-fast checks.
+const MIN_SCORE = 0
+const MAX_SCORE = 100
+
+
 export function validateInternForm(
   name: string,
   score: number
 ): void {
 
-  // Precondition assertions:
-  // These verify that the function receives valid data types.
-  // A type contract violation is a programming/data issue, so it throws
-  // immediately.
-
   assert(
     typeof name === 'string',
-    `validateInternForm: name must be a string, got: ${typeof name}`
+    `validateInternForm: name must be a string`
   )
 
   assert(
     typeof score === 'number',
-    `validateInternForm: score must be a number, got: ${typeof score}`
+    `validateInternForm: score must be a number`
   )
 
 
-  // Guard clauses:
-  // These handle expected validation failures from user input.
-
   if (name.trim() === '') {
     throw new Error(
-      `validateInternForm: name is required, got: ${name}`
+      `validateInternForm: name is required`
     )
   }
 
 
-  if (score < 0 || score > 100) {
+  if (score < MIN_SCORE || score > MAX_SCORE) {
     throw new Error(
-      `validateInternForm: score must be 0-100, got: ${score}`
+      `validateInternForm: score must be 0-100`
     )
   }
 }
 
 
-// Guard clause improvement:
+// Refactoring priority:
 //
-// Before:
-// The function returned error strings and null values.
-// Callers had to manually check the returned value before continuing.
-//
-// Risk:
-// If a caller forgot to check the returned value, invalid data could continue
-// through the application and fail later in an unrelated place.
-//
-// After:
-// Validation happens immediately at the beginning of the function.
-// The first thing that runs on every call is the precondition/type checking.
-
-
- // Assertion vs validation:
-//
-// assert() checks assumptions that should always be true when the function
-// is called. It throws immediately when the program state is incorrect.
-//
-// Validation checks normal user input problems, such as an empty name or an
-// invalid score range.
-//
-// The assert check throws unconditionally because receiving the wrong data
-// type means there is a programming/data contract problem, not a normal user
-// input mistake.
+// I would fix magic numbers first because score limits are
+// business rules. Naming them makes future changes safer.

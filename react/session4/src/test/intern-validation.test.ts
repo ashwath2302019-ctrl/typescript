@@ -1,69 +1,39 @@
-import { describe, test, expect } from 'vitest'
-import { validateInternForm } from '../utils/intern-validation'
+import { describe, expect, it } from 'vitest'
+import { validateInternForm } from '../services/intern-service'
 
 describe('validateInternForm', () => {
-
-  test('does not throw for valid data', () => {
-    expect(() =>
-      validateInternForm('Rahul', 80)
-    ).not.toThrow()
+  it('returns Name is required when name is empty', () => {
+    expect(validateInternForm({ name: '', role: 'Frontend', score: 50, isPresent: true }))
+      .toBe('Name is required')
   })
 
-
-  test('does not throw when score is exactly 100', () => {
-    expect(() =>
-      validateInternForm('Rahul', 100)
-    ).not.toThrow()
+  it('returns Name is required when name contains only whitespace', () => {
+    expect(validateInternForm({ name: '   ', role: 'Frontend', score: 50, isPresent: true }))
+      .toBe('Name is required')
   })
 
-
-  test('does not throw when score is exactly 0', () => {
-    expect(() =>
-      validateInternForm('Rahul', 0)
-    ).not.toThrow()
+  it('returns Score must be 0–100 when score is above 100', () => {
+    expect(validateInternForm({ name: 'Rahul', role: 'Frontend', score: 101, isPresent: true }))
+      .toBe('Score must be 0–100')
   })
 
-
-  test('throws name error when name is empty', () => {
-    expect(() =>
-      validateInternForm('', 80)
-    ).toThrow(
-      'validateInternForm: name is required'
-    )
+  it('returns Score must be 0–100 when score is below 0', () => {
+    expect(validateInternForm({ name: 'Rahul', role: 'Frontend', score: -1, isPresent: true }))
+      .toBe('Score must be 0–100')
   })
 
-
-  test('throws score error when score is less than 0', () => {
-    expect(() =>
-      validateInternForm('Rahul', -1)
-    ).toThrow(
-      'validateInternForm: score must be 0-100'
-    )
+  it('returns null when name and score are valid', () => {
+    expect(validateInternForm({ name: 'Rahul', role: 'Frontend', score: 92, isPresent: true }))
+      .toBeNull()
   })
 
-
-  test('throws score error when score is above 100', () => {
-    expect(() =>
-      validateInternForm('Rahul', 101)
-    ).toThrow(
-      'validateInternForm: score must be 0-100'
-    )
+  it('returns null when score is exactly 0', () => {
+    expect(validateInternForm({ name: 'Rahul', role: 'Frontend', score: 0, isPresent: true }))
+      .toBeNull()
   })
 
+  it('returns null when score is exactly 100', () => {
+    expect(validateInternForm({ name: 'Rahul', role: 'Frontend', score: 100, isPresent: true }))
+      .toBeNull()
+  })
 })
-/*
-Arrange comparison:
-
-Each pure validation test requires approximately one line of Arrange.
-
-Example:
-const result = validateInternForm('Rahul', 92)
-
-No React component, provider, renderHook(), act(), or state update is needed.
-
-Testing the same validation through the complete useInternForm hook would
-require renderHook(), accessing result.current, updating the name and score
-inside act(), calling isValid(), and then checking the error state.
-
-Therefore, the pure-function tests require much less setup than hook tests.
-*/

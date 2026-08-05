@@ -1,3 +1,14 @@
+// Code smell audit — intern-context.tsx
+//
+// Smell 1: Large provider component with multiple responsibilities.
+// Category: Large Component
+//
+// Smell 2: Magic data — sample interns are hardcoded.
+// Category: Magic Data
+//
+// Smell 3: addIntern() both generates IDs and updates state.
+// Category: Mixed Responsibilities
+
 import {
   createContext,
   useContext,
@@ -43,7 +54,11 @@ const InternContext = createContext<
 
 
 
+// The validation logic is centralized inside validateInternForm() instead of being repeated across multiple files.
 
+// Previously, duplicate validation could cause different parts of the application to follow different rules.
+
+// Removing duplication makes future validation changes safer because the logic only needs to be updated in one place.
 
 
 export function InternProvider({
@@ -141,7 +156,9 @@ export function useInterns(): InternContextValue {
 
   return context
 }
-
+// Refactoring priority:
+// I would extract the sample data first because separating
+// data from logic makes the provider easier to maintain and test.
 
 // Silent failure audit — intern-context.tsx
 //
