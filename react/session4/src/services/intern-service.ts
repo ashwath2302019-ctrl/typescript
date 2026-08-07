@@ -136,3 +136,36 @@ export function sortInternsByScore(
         : b.score - a.score
   )
 }
+
+
+/*
+Behavioral Pattern Audit
+
+File reviewed: src/services/intern-service.ts
+
+1. Is there any object that directly calls methods on multiple other objects
+   in response to a state change?
+   → Possible Observer problem? No — Reason:
+   The service mainly performs validation and business logic. It does not
+   notify multiple independent objects when its state changes.
+
+2. Is there any function or method with a growing if/else block that selects
+   different behaviour based on a type, mode, or string value?
+   → Possible Strategy problem? No — Reason:
+   The file contains straightforward business logic without a large or growing
+   if/else chain used to select different algorithms.
+
+3. Rule of three check:
+   - Observer: The direct-calling pattern does not appear in multiple places.
+   - Strategy: There is no repeated behaviour-selection logic that is expected
+     to grow, so introducing a Strategy pattern is unnecessary.
+
+4. If a pattern fits:
+   No behavioral pattern refactoring is currently needed because neither
+   Observer nor Strategy naturally fits this file.
+
+5. If no pattern fits:
+   The current implementation is simple, readable, and easy to maintain.
+   Introducing Observer or Strategy would add unnecessary complexity without
+   improving the design.
+*/

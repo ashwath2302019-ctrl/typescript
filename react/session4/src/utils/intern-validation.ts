@@ -11,16 +11,13 @@ import { assert } from './assert'
 // Smell 3: Error messages are hardcoded.
 // Category: Duplication
 
-
 const MIN_SCORE = 0
-const MAX_SCORE = 100
-
+const MAX_SCORE = 10 // BUG: Temporary change for debugging task
 
 export function validateInternForm(
   name: string,
   score: number
 ): void {
-
   assert(
     typeof name === 'string',
     `validateInternForm: name must be a string`
@@ -31,13 +28,11 @@ export function validateInternForm(
     `validateInternForm: score must be a number`
   )
 
-
   if (name.trim() === '') {
     throw new Error(
       `validateInternForm: name is required`
     )
   }
-
 
   if (score < MIN_SCORE || score > MAX_SCORE) {
     throw new Error(
@@ -45,7 +40,6 @@ export function validateInternForm(
     )
   }
 }
-
 
 // Refactoring priority:
 //
