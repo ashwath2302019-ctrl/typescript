@@ -1,63 +1,95 @@
+// Code smell audit — useInternForm.ts
+// Smell 1: Long function — submit() creates form data, validates input,
+// calls context, creates an intern object, and resets state.
+// Category: Long Function
+//
+// Smell 2: Magic string — "Frontend" is repeated in multiple places.
+// Category: Magic Value
+//
+// Smell 3: Mixed responsibilities — the hook manages form state,
+// validation, submission, and resetting.
+// Category: Multiple Responsibilities
 import { useState } from 'react'
+import type { FormEvent } from 'react'
+import type { Intern } from '../contexts/intern-context'
+import type { InternFormState } from '../types/intern'
+import { validateInternForm } from '../services';
+type AddInternFunction = (intern: Intern) => void
 
-interface InternFormState {
-  name:      string
-  score:     number
-  isPresent: boolean
-  role:      string
-}
+function useInternForm(
+  addIntern: AddInternFunction,
+  generateId: () => number = Date.now
+) {
+  const [name, setName] = useState('')
+  const [role, setRole] = useState('Frontend')
+  const [score, setScore] = useState(0)
+  const [isPresent, setIsPresent] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
-interface UseInternFormReturn {
-  form:         InternFormState
-  error:        string
-  handleChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void
-  handleReset:  () => void
-  isValid:      () => boolean
-}
-
-const initialForm: InternFormState = {
-  name: '', score: 0, isPresent: true, role: 'Frontend',
-}
-
-function useInternForm(): UseInternFormReturn {
-  const [form,  setForm]  = useState<InternFormState>(initialForm)
-  const [error, setError] = useState<string>('')
-
-  function handleChange(
-  e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
-): void {
-  const { name, value, type } = e.target
-
-  setError('')
-
-  setForm((prev) => ({
-    ...prev,
-    [name]:
-      type === 'checkbox'
-        ? (e.target as HTMLInputElement).checked
-        : name === 'score'
-          ? Number(value)
-          : value,
-  }))
-}
-
-  function handleReset(): void {
-    setForm(initialForm)
-    setError('')
+  const resetForm = () => {
+    setName('')
+    setRole('Frontend')
+    setScore(0)
+    setIsPresent(true)
+    setError(null)
   }
 
-  function isValid(): boolean {
-    if (!form.name.trim()) { setError('Name is required'); return false }
-    if (form.score < 0 || form.score > 100) { setError('Score must be 0–100'); return false }
-    setError('')
-    return true
+  const submit = (event?: FormEvent) => {
+    event?.preventDefault()
+
+    const form: InternFormState = {
+      name,
+      role,
+      score,
+      isPresent,
+    }
+
+    const validationError = validateInternForm(form)
+
+    if (validationError) {
+      setError(validationError)
+      return
+    }
+
+    addIntern({
+      id: generateId(),
+      name: name.trim(),
+      role,
+      score,
+      isPresent,
+    })
+
+    resetForm()
   }
 
-  return { form, error, handleChange, handleReset, isValid }
+  const updateName = (value: string) => {
+    setName(value)
+
+    if (value.trim() !== '') {
+      setError(null)
+    }
+  }
+
+  return {
+    name,
+    role,
+    score,
+    isPresent,
+    error,
+
+    setName: updateName,
+    setRole,
+    setScore,
+    setIsPresent,
+
+    submit,
+    resetForm,
+  }
 }
 
 export default useInternForm
 
-// UseInternFormReturn defines the exact values and functions returned by
-// the custom hook. It gives better TypeScript checking and autocomplete,
-// and it prevents the hook from returning missing or incorrectly typed data.
+// Refactoring priority:
+// I would fix the long submit() function first because it combines
+// several responsibilities. It is the most likely place for bugs
+// when new validation or fields are added.

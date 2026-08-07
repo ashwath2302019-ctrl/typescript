@@ -1,5 +1,5 @@
 import { render, screen } from '../test/test-utils'
-import InternCard from './Interncard'
+import InternCard from './InternCard'
 
 test('renders the intern name', () => {
   render(<InternCard name="Rahul" score={92} isPresent={true} />)
