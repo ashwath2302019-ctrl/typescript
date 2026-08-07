@@ -1,23 +1,27 @@
 {
   "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
-    "target": "es2023",
-    "lib": ["ES2023"],
+    "target": "ES2023",
+
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+
     "types": ["node"],
+
     "skipLibCheck": true,
 
-    /* Bundler mode */
-    "module": "nodenext",
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
-    "moduleDetection": "force",
-    "noEmit": true,
+    "strict": true,
 
-    /* Linting */
+    "esModuleInterop": true,
+
+    "allowSyntheticDefaultImports": true,
+
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "erasableSyntaxOnly": true,
+
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts"]
+
+  "include": [
+    "src/patterns/**/*.ts"
+  ]
 }
