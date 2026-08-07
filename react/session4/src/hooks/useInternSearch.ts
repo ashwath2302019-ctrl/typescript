@@ -12,7 +12,7 @@
 
 import { useMemo, useState } from 'react'
 import type { Intern } from '../contexts/intern-context'
-import { filterInterns } from '../services/intern-service'
+import { filterInterns } from '../services';
 import { assert } from '../utils/assert'
 
 type FilterInternsFunction = (

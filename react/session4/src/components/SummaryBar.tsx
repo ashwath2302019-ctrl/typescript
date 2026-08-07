@@ -1,6 +1,5 @@
 import { useInterns } from '../contexts/intern-context'
-import { sortInternsByScore } from '../services/intern-service'
-
+import { sortInternsByScore } from '../services';
 interface SummaryBarProps {
   total: number
   presentCount: number

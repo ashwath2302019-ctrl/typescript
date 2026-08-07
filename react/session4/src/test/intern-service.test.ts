@@ -6,7 +6,7 @@ import {
   getScoreLabel,
   filterInterns,
   sortInternsByScore,
-} from '../services/intern-service'
+} from '../services';
 import type { Intern, InternFormState } from '../types/intern'
 
 

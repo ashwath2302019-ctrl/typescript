@@ -13,8 +13,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Intern } from '../contexts/intern-context'
 import type { InternFormState } from '../types/intern'
-import { validateInternForm } from '../services/intern-service'
-
+import { validateInternForm } from '../services';
 type AddInternFunction = (intern: Intern) => void
 
 function useInternForm(

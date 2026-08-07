@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validateInternForm } from '../services/intern-service'
-
+import { validateInternForm } from '../services';
 describe('validateInternForm', () => {
   it('returns Name is required when name is empty', () => {
     expect(validateInternForm({ name: '', role: 'Frontend', score: 50, isPresent: true }))
